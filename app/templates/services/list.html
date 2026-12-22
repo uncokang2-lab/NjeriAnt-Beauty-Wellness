@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Services | NjeriAnt</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="brand">NJERIANT</div>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="{{ url_for('services.list_services') }}">Services</a></li>
+            </ul>
+        </nav>
+
+        <a href="/#booking" class="nav-button">Book Now</a>
+    </header>
+
+    <section class="services-section">
+
+        <div class="services-heading">
+            <div class="section-label">NjeriAnt Beauty & Wellness</div>
+
+            <h2>Explore Our Services</h2>
+
+            <p>
+                Discover our range of beauty and wellness treatments,
+                carefully designed to help you look and feel your best.
+            </p>
+        </div>
+
+        {% if services %}
+
+            <div class="services-grid">
+
+                {% for service in services %}
+
+                    <a href="{{ url_for('services.service_detail',
+                                        service_id=service.id) }}"
+                       class="service-card"
+                       style="text-decoration: none; color: inherit;">
+
+                        <div class="service-number">
+                            {{ service.category }}
+                        </div>
+
+                        <h3>{{ service.name }}</h3>
+
+                        <p>
+                            {{ service.description or
+                               "Experience professional care at NjeriAnt." }}
+                        </p>
+
+                        <div class="service-price">
+                            KSh {{ "%.2f"|format(service.price) }}
+                        </div>
+
+                        <div class="service-duration">
+                            {{ service.duration_minutes }} minutes
+                        </div>
+
+                        <div style="margin-top: 15px; color: #bd8c45;">
+                            View Service →
+                        </div>
+
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="services-empty">
+                <h3>Our services are being prepared.</h3>
+
+                <p>
+                    Please check back soon to explore our available
+                    beauty and wellness treatments.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>
+                &copy; 2026 NjeriAnt Beauty & Wellness.
+                All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

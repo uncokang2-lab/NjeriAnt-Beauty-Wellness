@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Management | NjeriAnt</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f8f5ef;
+            color: #30251f;
+        }
+
+        .page {
+            max-width: 1250px;
+            margin: auto;
+            padding: 35px 25px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+            color: #542e1b;
+        }
+
+        h1 {
+            font-size: 30px;
+        }
+
+        .subtitle {
+            color: #8a7868;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            background: #604333;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .summary {
+            background: #30251f;
+            color: white;
+            padding: 25px;
+            border-radius: 13px;
+            margin-bottom: 25px;
+        }
+
+        .summary span {
+            color: #e3c49b;
+            font-size: 12px;
+        }
+
+        .summary h2 {
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 30px;
+            margin-top: 8px;
+        }
+
+        .table-panel {
+            background: #fffdf9;
+            border: 1px solid #eee4d8;
+            border-radius: 13px;
+            padding: 24px;
+            overflow-x: auto;
+        }
+
+        .table-heading {
+            margin-bottom: 20px;
+        }
+
+        .table-heading p {
+            color: #8a7868;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            text-align: left;
+            color: #8a7868;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 15px 12px;
+            border-bottom: 1px solid #eee4d8;
+        }
+
+        td {
+            padding: 17px 12px;
+            font-size: 13px;
+            border-bottom: 1px solid #f0e9df;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .customer-name {
+            font-weight: 700;
+            color: #542e1b;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #e8f3e8;
+            color: #397344;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .inactive {
+            background: #f8e8e5;
+            color: #a44335;
+        }
+
+        .empty {
+            text-align: center;
+            color: #8a7868;
+            padding: 35px;
+        }
+
+        @media (max-width: 650px) {
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .page {
+                padding: 25px 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <header class="topbar">
+
+        <div>
+            <h1>Customer Management</h1>
+            <p class="subtitle">
+                View and monitor registered NjeriAnt customers.
+            </p>
+        </div>
+
+        <a href="{{ url_for('admin.dashboard') }}"
+           class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </header>
+
+
+    <section class="summary">
+
+        <span>TOTAL REGISTERED CUSTOMERS</span>
+
+        <h2>{{ customers|length }}</h2>
+
+    </section>
+
+
+    <section class="table-panel">
+
+        <div class="table-heading">
+            <h2>Customer Directory</h2>
+
+            <p>
+                Customer account information and registration records.
+            </p>
+        </div>
+
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Email Address</th>
+                    <th>Phone Number</th>
+                    <th>Registration Date</th>
+                    <th>Account Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for customer in customers %}
+
+                    <tr>
+
+                        <td class="customer-name">
+                            {{ customer.full_name }}
+                        </td>
+
+                        <td>
+                            {{ customer.email }}
+                        </td>
+
+                        <td>
+                            {{ customer.phone or 'Not provided' }}
+                        </td>
+
+                        <td>
+                            {{ customer.created_at.strftime('%d %b %Y') if customer.created_at else 'N/A' }}
+                        </td>
+
+                        <td>
+
+                            {% if customer.is_active %}
+
+                                <span class="status">
+                                    Active
+                                </span>
+
+                            {% else %}
+
+                                <span class="status inactive">
+                                    Inactive
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No customer accounts have been registered yet.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Staff Management | NjeriAnt</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f8f5ef;
+            color: #30251f;
+        }
+
+        .page {
+            max-width: 1250px;
+            margin: auto;
+            padding: 35px 25px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+            color: #542e1b;
+        }
+
+        h1 {
+            font-size: 30px;
+        }
+
+        .subtitle {
+            color: #8a7868;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            background: #604333;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .summary {
+            background: #30251f;
+            color: white;
+            padding: 25px;
+            border-radius: 13px;
+            margin-bottom: 25px;
+        }
+
+        .summary span {
+            color: #e3c49b;
+            font-size: 12px;
+        }
+
+        .summary h2 {
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 30px;
+            margin-top: 8px;
+        }
+
+        .panel {
+            background: #fffdf9;
+            border: 1px solid #eee4d8;
+            border-radius: 13px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .panel-heading {
+            margin-bottom: 22px;
+        }
+
+        .panel-heading p {
+            color: #8a7868;
+            font-size: 13px;
+            margin-top: 7px;
+            line-height: 1.6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: #604333;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e5d9ca;
+            border-radius: 8px;
+            background: #fff;
+            color: #30251f;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #a47b50;
+        }
+
+        textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        .form-note {
+            color: #8a7868;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .submit-button {
+            border: none;
+            background: #604333;
+            color: white;
+            padding: 14px 22px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .submit-button:hover {
+            background: #79563e;
+        }
+
+        .table-panel {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            text-align: left;
+            color: #8a7868;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 15px 12px;
+            border-bottom: 1px solid #eee4d8;
+        }
+
+        td {
+            padding: 17px 12px;
+            font-size: 13px;
+            border-bottom: 1px solid #f0e9df;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .staff-name {
+            font-weight: 700;
+            color: #542e1b;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #e8f3e8;
+            color: #397344;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .unavailable {
+            background: #f8e8e5;
+            color: #a44335;
+        }
+
+        .empty {
+            text-align: center;
+            color: #8a7868;
+            padding: 30px;
+        }
+
+        .flash-messages {
+            margin-bottom: 20px;
+        }
+
+        .flash {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .flash.success {
+            background: #e8f3e8;
+            color: #397344;
+        }
+
+        .flash.danger {
+            background: #f8e8e5;
+            color: #a44335;
+        }
+
+        @media (max-width: 650px) {
+            .page {
+                padding: 25px 14px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <header class="topbar">
+
+        <div>
+            <h1>Staff Management</h1>
+            <p class="subtitle">
+                Register workers and manage your NjeriAnt team.
+            </p>
+        </div>
+
+        <a href="{{ url_for('admin.dashboard') }}"
+           class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </header>
+
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+
+    <section class="summary">
+
+        <span>REGISTERED STAFF MEMBERS</span>
+
+        <h2>{{ staff_members|length }}</h2>
+
+    </section>
+
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <h2>Register a New Worker</h2>
+
+            <p>
+                Create a staff login account and assign the worker
+                to one of your active branches.
+            </p>
+        </div>
+
+
+        <form method="POST"
+              action="{{ url_for('admin.staff') }}">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="full_name">Full Name *</label>
+
+                    <input type="text"
+                           id="full_name"
+                           name="full_name"
+                           required
+                           maxlength="150"
+                           placeholder="Worker's full name">
+                </div>
+
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           required
+                           placeholder="worker@example.com">
+                </div>
+
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           placeholder="Worker's phone number">
+                </div>
+
+
+                <div class="form-group">
+                    <label for="password">Temporary Password *</label>
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           minlength="8"
+                           required
+                           placeholder="At least 8 characters">
+
+                    <small class="form-note">
+                        Give the worker this temporary password securely.
+                        They should change it after signing in.
+                    </small>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="position">Job Position *</label>
+
+                    <select id="position"
+                            name="position"
+                            required>
+
+                        <option value="">Select position</option>
+                        <option value="Hair Stylist">Hair Stylist</option>
+                        <option value="Barber">Barber</option>
+                        <option value="Nail Technician">Nail Technician</option>
+                        <option value="Makeup Artist">Makeup Artist</option>
+                        <option value="Beauty Therapist">Beauty Therapist</option>
+                        <option value="Massage Therapist">Massage Therapist</option>
+                        <option value="Receptionist">Receptionist</option>
+                        <option value="Branch Manager">Branch Manager</option>
+                        <option value="Beauty Specialist">Beauty Specialist</option>
+
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="branch_id">Assigned Branch *</label>
+
+                    <select id="branch_id"
+                            name="branch_id"
+                            required>
+
+                        <option value="">Select branch</option>
+
+                        {% for branch in branches %}
+                            <option value="{{ branch.id }}">
+                                {{ branch.name }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+
+                    {% if not branches %}
+                        <small class="form-note">
+                            No active branches are available.
+                            Activate or create a branch first.
+                        </small>
+                    {% endif %}
+                </div>
+
+
+                <div class="form-group full">
+                    <label for="bio">Worker Biography</label>
+
+                    <textarea id="bio"
+                              name="bio"
+                              placeholder="Briefly describe the worker's experience and skills..."></textarea>
+                </div>
+
+            </div>
+
+
+            <button type="submit"
+                    class="submit-button"
+                    {% if not branches %}disabled{% endif %}>
+                Register Staff Member
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <section class="panel table-panel">
+
+        <div class="panel-heading">
+            <h2>Registered Staff Directory</h2>
+
+            <p>
+                Workers currently registered in the NjeriAnt system.
+            </p>
+        </div>
+
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Staff Member</th>
+                    <th>Email Address</th>
+                    <th>Position</th>
+                    <th>Branch</th>
+                    <th>Availability</th>
+                </tr>
+            </thead>
+
+
+            <tbody>
+
+                {% for member in staff_members %}
+
+                    <tr>
+
+                        <td class="staff-name">
+                            {{ member.user.full_name }}
+                        </td>
+
+                        <td>
+                            {{ member.user.email }}
+                        </td>
+
+                        <td>
+                            {{ member.position }}
+                        </td>
+
+                        <td>
+                            {{ member.branch.name }}
+                        </td>
+
+                        <td>
+
+                            {% if member.is_available %}
+
+                                <span class="status">
+                                    Available
+                                </span>
+
+                            {% else %}
+
+                                <span class="status unavailable">
+                                    Unavailable
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No staff members have been registered yet.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</div>
+
+</body>
+</html>

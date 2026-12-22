@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | NjeriAnt Beauty & Wellness</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/home.css') }}">
+
+    <style>
+        .auth-section {
+            min-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            background: #f8f5ef;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 450px;
+            background: #fff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(48, 37, 31, 0.10);
+        }
+
+        .auth-card h1 {
+            color: #30251f;
+            margin-bottom: 10px;
+        }
+
+        .auth-card > p {
+            color: #776b63;
+            margin-bottom: 28px;
+        }
+
+        .auth-form label {
+            display: block;
+            margin: 17px 0 8px;
+            color: #30251f;
+            font-weight: 600;
+        }
+
+        .auth-form input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ded6cd;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .auth-form button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #604333;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .auth-form button:hover {
+            background: #402c21;
+        }
+
+        .auth-footer {
+            margin-top: 22px;
+            text-align: center;
+            color: #776b63;
+        }
+
+        .auth-footer a {
+            color: #8b6548;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .auth-message {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 7px;
+            background: #f8e8e5;
+            color: #8a3028;
+        }
+        /* LOGIN PASSWORD SHOW / HIDE */
+
+.login-password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.login-password-wrapper input {
+    padding-right: 50px;
+}
+
+.login-password-toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto !important;
+    margin: 0 !important;
+    padding: 6px 8px !important;
+    border: none;
+    background: transparent !important;
+    color: #604333;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.login-password-toggle:hover {
+    background: transparent !important;
+    color: #a47b4f;
+}
+/* Improve login input readability */
+.auth-form input {
+    background-color: #ffffff !important;
+    color: #30251f !important;
+    border: 1px solid #d8c8b8;
+}
+
+.auth-form input:focus {
+    background-color: #ffffff !important;
+    color: #30251f !important;
+    border-color: #a47b4f;
+    outline: none;
+}
+
+/* Prevent yellow browser autofill */
+.auth-form input:-webkit-autofill,
+.auth-form input:-webkit-autofill:hover,
+.auth-form input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #30251f !important;
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Improve password eye button visibility */
+.login-password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.login-password-wrapper input {
+    padding-right: 55px !important;
+}
+
+.login-password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px !important;
+    height: 38px;
+    margin: 0 !important;
+    padding: 5px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4eee7 !important;
+    color: #30251f !important;
+    border: 1px solid #d8c8b8 !important;
+    border-radius: 8px;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.login-password-toggle:hover {
+    background: #e9dccd !important;
+}
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="brand">NJERIANT</div>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/services/">Services</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="auth-section">
+
+        <div class="auth-card">
+
+            <h1>Welcome Back</h1>
+
+            <p>
+                Log in to your NjeriAnt account to manage
+                your beauty appointments.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="auth-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form class="auth-form" method="POST">
+
+                <label for="email">Email Address</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       required>
+
+                <label for="password">Password</label>
+
+<div class="login-password-wrapper">
+
+    <input
+        type="password"
+        id="password"
+        name="password"
+        autocomplete="current-password"
+        required
+    >
+
+    <button
+        type="button"
+        id="loginPasswordToggle"
+        class="login-password-toggle"
+        aria-label="Show password"
+    >
+        👁
+    </button>
+
+</div>
+
+                <button type="submit">Log In</button>
+
+            </form>
+
+            <div class="auth-footer">
+                Don't have an account?
+                <a href="{{ url_for('auth.register') }}">
+                    Create an account
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+    <script>
+    const loginPassword = document.getElementById("password");
+    const loginPasswordToggle = document.getElementById("loginPasswordToggle");
+
+    loginPasswordToggle.addEventListener("click", function () {
+
+        if (loginPassword.type === "password") {
+            loginPassword.type = "text";
+            this.textContent = "🙈";
+            this.setAttribute("aria-label", "Hide password");
+        } else {
+            loginPassword.type = "password";
+            this.textContent = "👁";
+            this.setAttribute("aria-label", "Show password");
+        }
+
+    });
+</script>
+
+</body>
+</html>

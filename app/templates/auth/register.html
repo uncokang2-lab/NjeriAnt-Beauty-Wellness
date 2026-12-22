@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | NjeriAnt Beauty & Wellness</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/home.css') }}">
+
+    <style>
+        .auth-section {
+            min-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            background: #f8f5ef;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 480px;
+            background: #fff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(48, 37, 31, 0.10);
+        }
+
+        .auth-card h1 {
+            color: #30251f;
+            margin-bottom: 10px;
+        }
+
+        .auth-card > p {
+            color: #776b63;
+            margin-bottom: 28px;
+        }
+
+        .auth-form label {
+            display: block;
+            margin: 17px 0 8px;
+            color: #30251f;
+            font-weight: 600;
+        }
+
+        .auth-form input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ded6cd;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .auth-form button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #604333;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .auth-form button:hover {
+            background: #402c21;
+        }
+
+        .auth-footer {
+            margin-top: 22px;
+            text-align: center;
+            color: #776b63;
+        }
+
+        .auth-footer a {
+            color: #8b6548;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .auth-message {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 7px;
+            background: #f8e8e5;
+            color: #8a3028;
+        }
+        /* Improve registration input readability */
+.auth-form input {
+    background-color: #ffffff !important;
+    color: #30251f !important;
+    border: 1px solid #d8c8b8;
+}
+
+.auth-form input:focus {
+    background-color: #ffffff !important;
+    color: #30251f !important;
+    border-color: #a47b4f;
+    outline: none;
+}
+
+/* Keep browser autofill from turning fields yellow */
+.auth-form input:-webkit-autofill,
+.auth-form input:-webkit-autofill:hover,
+.auth-form input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #30251f !important;
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Improve password eye button visibility */
+.register-password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.register-password-wrapper input {
+    padding-right: 55px !important;
+}
+
+.register-password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px !important;
+    height: 38px;
+    margin: 0 !important;
+    padding: 5px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4eee7 !important;
+    color: #30251f !important;
+    border: 1px solid #d8c8b8 !important;
+    border-radius: 8px;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.register-password-toggle:hover {
+    background: #e9dccd !important;
+}
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="brand">NJERIANT</div>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/services/">Services</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="auth-section">
+
+        <div class="auth-card">
+
+            <h1>Create Your Account</h1>
+
+            <p>
+                Join NjeriAnt Beauty & Wellness and enjoy a simpler
+                way to manage your beauty appointments.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="auth-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form class="auth-form" method="POST">
+
+                <label for="full_name">Full Name</label>
+                <input type="text"
+                       id="full_name"
+                       name="full_name"
+                       required>
+
+                <label for="email">Email Address</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       required>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel"
+                       id="phone"
+                       name="phone">
+
+                <label for="password">Password</label>
+
+<div class="register-password-wrapper">
+
+    <input
+        type="password"
+        id="password"
+        name="password"
+        minlength="8"
+        autocomplete="new-password"
+        required
+    >
+
+    <button
+        type="button"
+        class="register-password-toggle"
+        data-target="password"
+        aria-label="Show password"
+    >
+        👁
+    </button>
+
+</div>
+
+<label for="confirm_password">Confirm Password</label>
+
+<div class="register-password-wrapper">
+
+    <input
+        type="password"
+        id="confirm_password"
+        name="confirm_password"
+        minlength="8"
+        autocomplete="new-password"
+        required
+    >
+
+    <button
+        type="button"
+        class="register-password-toggle"
+        data-target="confirm_password"
+        aria-label="Show confirm password"
+    >
+        👁
+    </button>
+
+</div>
+
+                <button type="submit">Create Account</button>
+
+            </form>
+
+            <div class="auth-footer">
+                Already have an account?
+                <a href="{{ url_for('auth.login') }}">Log in</a>
+            </div>
+
+        </div>
+
+    </section>
+    <script>
+document.querySelectorAll(".register-password-toggle").forEach(button => {
+    button.addEventListener("click", function () {
+
+        const targetId = this.dataset.target;
+        const passwordInput = document.getElementById(targetId);
+
+        if (!passwordInput) return;
+
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            this.textContent = "🙈";
+            this.setAttribute("aria-label", "Hide password");
+        } else {
+            passwordInput.type = "password";
+            this.textContent = "👁";
+            this.setAttribute("aria-label", "Show password");
+        }
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book {{ service.name }} | NjeriAnt</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/home.css') }}">
+
+    <style>
+        .booking-section {
+            min-height: 80vh;
+            padding: 80px 6%;
+            background: #fbf5ec;
+        }
+
+        .booking-container {
+            max-width: 750px;
+            margin: auto;
+            background: #fffdf9;
+            padding: 45px;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(50, 27, 16, 0.08);
+        }
+
+        .booking-container h1 {
+            color: #542e1b;
+            margin-bottom: 12px;
+            font-size: 32px;
+        }
+
+        .booking-intro {
+            color: #776454;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .booking-service {
+            background: #fbf5ec;
+            padding: 22px;
+            border-left: 4px solid #bd8c45;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .booking-service h3 {
+            color: #542e1b;
+            margin-bottom: 8px;
+        }
+
+        .booking-service p {
+            color: #776454;
+            margin: 5px 0;
+        }
+
+        .booking-form label {
+            display: block;
+            color: #542e1b;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .booking-form input,
+        .booking-form textarea,
+        .booking-form select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e8d8c4;
+            border-radius: 7px;
+            margin-bottom: 22px;
+            font-family: inherit;
+            font-size: 15px;
+            background: #fff;
+        }
+
+        .booking-form input:focus,
+        .booking-form textarea:focus,
+        .booking-form select:focus {
+            outline: none;
+            border-color: #bd8c45;
+        }
+
+        .booking-form textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .payment-options {
+            background: #fbf5ec;
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .payment-options h3 {
+            color: #542e1b;
+            margin-bottom: 15px;
+        }
+
+        .payment-choice {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            background: #fffdf9;
+            border: 1px solid #e8d8c4;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .payment-choice input {
+            width: auto;
+            margin: 4px 0 0;
+            accent-color: #bd8c45;
+        }
+
+        .payment-choice label {
+            margin: 0;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .payment-choice strong {
+            display: block;
+            color: #542e1b;
+            margin-bottom: 5px;
+        }
+
+        .payment-choice small {
+            color: #776454;
+            line-height: 1.5;
+        }
+
+        .payment-summary {
+            background: #fffdf9;
+            border: 1px solid #e8d8c4;
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 22px;
+        }
+
+        .payment-summary p {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: #776454;
+            margin: 10px 0;
+        }
+
+        .payment-summary .payable {
+            border-top: 1px solid #e8d8c4;
+            padding-top: 13px;
+            color: #542e1b;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .booking-submit {
+            display: inline-block;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 7px;
+            background: #542e1b;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .booking-submit:hover {
+            background: #bd8c45;
+        }
+
+        .booking-back {
+            display: inline-block;
+            margin-top: 22px;
+            color: #79543a;
+            text-decoration: none;
+        }
+
+        .booking-message {
+            padding: 13px;
+            margin-bottom: 20px;
+            border-radius: 7px;
+            background: #f2e5d4;
+            color: #542e1b;
+        }
+
+        @media (max-width: 600px) {
+            .booking-section {
+                padding: 45px 5%;
+            }
+
+            .booking-container {
+                padding: 27px 20px;
+            }
+
+            .booking-container h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">NJERIANT</div>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li>
+                <a href="{{ url_for('services.list_services') }}">Services</a>
+            </li>
+            <li>
+                <a href="{{ url_for('customer.dashboard') }}">Dashboard</a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<section class="booking-section">
+
+    <div class="booking-container">
+
+        <h1>Book Your Appointment</h1>
+
+        <p class="booking-intro">
+            Choose your preferred appointment date and time.
+            We look forward to welcoming you to NjeriAnt.
+        </p>
+
+        <div class="booking-service">
+            <h3>{{ service.name }}</h3>
+            <p>Category: {{ service.category }}</p>
+            <p>Price: KSh {{ "%.2f"|format(service.price) }}</p>
+            <p>Duration: {{ service.duration_minutes }} minutes</p>
+            <p>Branch: {{ service.branch.name }}</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="booking-message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST"
+              action="{{ url_for('bookings.create_booking',
+                                 service_id=service.id) }}"
+              class="booking-form">
+
+              <input type="hidden"
+       name="booking_token"
+       value="{{ booking_token }}">
+
+            <label for="staff_id">
+                Choose Your Preferred Stylist or Barber
+            </label>
+
+            <select id="staff_id" name="staff_id">
+                <option value="">Any Available Stylist — Assign for Me</option>
+
+                {% for member in staff_members %}
+                    <option value="{{ member.id }}">
+                        {{ member.user.full_name }} — {{ member.position }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label for="appointment_date">
+                Preferred Appointment Date
+            </label>
+
+            <input type="date"
+                   id="appointment_date"
+                   name="appointment_date"
+                   min="{{ today }}"
+                   required>
+
+            <label for="appointment_time">
+                Preferred Appointment Time
+            </label>
+
+            <input type="time"
+                   id="appointment_time"
+                   name="appointment_time"
+                   required>
+
+            <label for="notes">Additional Notes (Optional)</label>
+
+            <textarea id="notes"
+                      name="notes"
+                      placeholder="Tell us anything important about your appointment..."></textarea>
+
+            <div class="payment-options">
+
+                <h3>Choose Your Payment Plan</h3>
+
+                <div class="payment-choice">
+                    <input type="radio"
+                           id="deposit"
+                           name="payment_type"
+                           value="Deposit"
+                           checked
+                           required>
+
+                    <label for="deposit">
+                        <strong>30% Deposit</strong>
+                        <small>Pay 30% now and the remaining balance later.</small>
+                    </label>
+                </div>
+
+                <div class="payment-choice">
+                    <input type="radio"
+                           id="full_payment"
+                           name="payment_type"
+                           value="Full Payment">
+
+                    <label for="full_payment">
+                        <strong>100% Full Payment</strong>
+                        <small>Pay the entire service amount now.</small>
+                    </label>
+                </div>
+
+            </div>
+
+            <label for="payer_phone">M-Pesa Phone Number</label>
+
+            <input type="tel"
+                   id="payer_phone"
+                   name="payer_phone"
+                   placeholder="e.g. 0712345678"
+                   autocomplete="tel"
+                   required>
+
+            <div class="payment-summary">
+
+                <h3>Payment Summary</h3>
+
+                <p>
+                    <span>Service price</span>
+                    <strong>KSh <span id="service_price">{{ "%.2f"|format(service.price) }}</span></strong>
+                </p>
+
+                <p>
+                    <span>Payment plan</span>
+                    <strong id="payment_plan">30% Deposit</strong>
+                </p>
+
+                <p class="payable">
+                    <span>Pay now</span>
+                    <strong>KSh <span id="payable_amount">0</span></strong>
+                </p>
+
+                <p>
+                    <span>Remaining balance</span>
+                    <strong>KSh <span id="remaining_amount">0</span></strong>
+                </p>
+
+                <small>
+                    Payment will be requested through an M-Pesa STK Push.
+                    Your appointment will remain pending until reviewed
+                    by NjeriAnt management.
+                </small>
+
+            </div>
+
+            <button type="submit" class="booking-submit">
+                Continue to M-Pesa Payment
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('services.service_detail',
+                            service_id=service.id) }}"
+           class="booking-back">
+            ← Back to Service Details
+        </a>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+    <div class="footer-bottom">
+        <p>
+            &copy; 2026 NjeriAnt Beauty & Wellness.
+            All rights reserved.
+        </p>
+    </div>
+</footer>
+
+<script>
+    const servicePrice = Number("{{ service.price }}");
+
+    const depositOption = document.getElementById("deposit");
+    const fullPaymentOption = document.getElementById("full_payment");
+
+    const payableAmount = document.getElementById("payable_amount");
+    const remainingAmount = document.getElementById("remaining_amount");
+    const paymentPlan = document.getElementById("payment_plan");
+
+    function updatePaymentSummary() {
+        const total = Math.round(servicePrice);
+
+        let amountToPay;
+        let remaining;
+
+        if (fullPaymentOption.checked) {
+            amountToPay = total;
+            remaining = 0;
+            paymentPlan.textContent = "100% Full Payment";
+        } else {
+            amountToPay = Math.round(servicePrice * 0.30);
+            remaining = total - amountToPay;
+            paymentPlan.textContent = "30% Deposit";
+        }
+
+        payableAmount.textContent =
+            amountToPay.toLocaleString("en-KE");
+
+        remainingAmount.textContent =
+            remaining.toLocaleString("en-KE");
+    }
+
+    depositOption.addEventListener("change", updatePaymentSummary);
+    fullPaymentOption.addEventListener("change", updatePaymentSummary);
+
+    updatePaymentSummary();
+</script>
+
+</body>
+</html>

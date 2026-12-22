@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Appointments | NjeriAnt</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/home.css') }}">
+
+    <style>
+        body {
+            background: #fbf5ec;
+            color: #542e1b;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .management-container {
+            max-width: 1250px;
+            margin: 50px auto;
+            padding: 25px;
+        }
+
+        .management-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .management-header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .management-header p {
+            color: #806451;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #542e1b;
+            font-weight: bold;
+        }
+
+        .appointment-card {
+            background: #fff;
+            border: 1px solid #ead9c7;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 5px 18px rgba(84, 46, 27, 0.06);
+        }
+
+        .appointment-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .appointment-top h3 {
+            margin: 0;
+        }
+
+        .status {
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #f4eadc;
+            color: #80552f;
+        }
+
+        .appointment-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+        }
+
+        .detail-label {
+            display: block;
+            font-size: 12px;
+            color: #997d68;
+            margin-bottom: 6px;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: #542e1b;
+        }
+
+        .appointment-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #f0e5d9;
+        }
+
+        .action-button {
+            border: none;
+            border-radius: 7px;
+            padding: 11px 18px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .approve-button {
+            background: #286b45;
+            color: white;
+        }
+
+        .reject-button {
+            background: #a83b32;
+            color: white;
+        }
+
+        .complete-button {
+            background: #542e1b;
+            color: white;
+        }
+
+        .action-button:hover {
+            opacity: 0.85;
+        }
+
+        .empty-state {
+            background: white;
+            padding: 45px 20px;
+            text-align: center;
+            border-radius: 14px;
+            border: 1px solid #ead9c7;
+        }
+
+        .flash-message {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .flash-message.success {
+            background: #e4f3e8;
+            color: #286b45;
+        }
+
+        .flash-message.danger {
+            background: #f9e5e3;
+            color: #a83b32;
+        }
+
+        .flash-message.warning {
+            background: #fff2d9;
+            color: #80552f;
+        }
+
+        .flash-message.info {
+            background: #e9eef8;
+            color: #34527b;
+        }
+
+        @media (max-width: 600px) {
+            .management-container {
+                margin: 20px auto;
+                padding: 15px;
+            }
+
+            .management-header h1 {
+                font-size: 24px;
+            }
+
+            .action-button {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="management-container">
+
+    <div class="management-header">
+        <div>
+            <h1>Appointment Management</h1>
+            <p>View and manage customer appointment requests.</p>
+        </div>
+
+        <a href="{{ url_for('home') }}" class="back-link">
+            ← Back to Homepage
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if appointments %}
+
+        {% for appointment in appointments %}
+
+            <div class="appointment-card">
+
+                <div class="appointment-top">
+                    <h3>Appointment #{{ appointment.id }}</h3>
+
+                    <span class="status">
+                        {{ appointment.status }}
+                    </span>
+                </div>
+
+                <div class="appointment-details">
+
+                    <div>
+                        <span class="detail-label">Customer</span>
+                        <span class="detail-value">
+                            {{ appointment.customer.full_name }}
+                        </span>
+                    </div>
+
+                    <div>
+                        <span class="detail-label">Phone</span>
+                        <span class="detail-value">
+                            {{ appointment.customer.phone or "Not provided" }}
+                        </span>
+                    </div>
+
+                    <div>
+                        <span class="detail-label">Service</span>
+                        <span class="detail-value">
+                            {{ appointment.service.name }}
+                        </span>
+                    </div>
+
+                    <div>
+                        <span class="detail-label">Branch</span>
+                        <span class="detail-value">
+                            {{ appointment.branch.name }}
+                        </span>
+                    </div>
+
+                    <div>
+                        <span class="detail-label">Date and Time</span>
+                        <span class="detail-value">
+                            {{ appointment.appointment_date.strftime("%d %B %Y, %I:%M %p") }}
+                        </span>
+                    </div>
+
+                    <div>
+                        <span class="detail-label">Assigned Staff</span>
+                        <span class="detail-value">
+                            {{ appointment.staff.user.full_name if appointment.staff else "Not assigned" }}
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="appointment-actions">
+
+                    {% if appointment.status == "Pending" %}
+
+                        <form method="POST"
+                              action="{{ url_for('management.approve_appointment', appointment_id=appointment.id) }}">
+
+                            <button type="submit"
+                                    class="action-button approve-button">
+                                Approve
+                            </button>
+
+                        </form>
+
+                        <form method="POST"
+                              action="{{ url_for('management.reject_appointment', appointment_id=appointment.id) }}"
+                              onsubmit="return confirm('Are you sure you want to reject this appointment?');">
+
+                            <button type="submit"
+                                    class="action-button reject-button">
+                                Reject
+                            </button>
+
+                        </form>
+
+                    {% elif appointment.status == "Approved" %}
+
+                        <form method="POST"
+                              action="{{ url_for('management.complete_appointment', appointment_id=appointment.id) }}">
+
+                            <button type="submit"
+                                    class="action-button complete-button">
+                                Mark as Completed
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <span class="detail-value">
+                            No further actions available.
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-state">
+            <h2>No Appointments Yet</h2>
+            <p>Customer appointment requests will appear here.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

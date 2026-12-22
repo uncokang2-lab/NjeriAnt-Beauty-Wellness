@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | NjeriAnt Beauty & Wellness</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #fbf7f1;
+            --brown: #604333;
+            --brown-dark: #30251f;
+            --gold: #d8b987;
+            --text: #30251f;
+            --muted: #95877b;
+            --border: #eee5db;
+            --white: #fff;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            flex-shrink: 0;
+            background: var(--brown-dark);
+            color: white;
+            padding: 32px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            padding: 0 13px 35px;
+        }
+
+        .brand h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 27px;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            color: #bca99a;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        .nav-label {
+            color: #8f7c6d;
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            padding: 12px 13px;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: #d8cec5;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px;
+            margin-bottom: 5px;
+            border-radius: 9px;
+            font-size: 13px;
+            transition: 0.25s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: var(--brown);
+            color: white;
+        }
+
+        .sidebar a.active {
+            border-left: 3px solid var(--gold);
+        }
+
+        .nav-icon {
+            width: 21px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 30px;
+        }
+
+        .sidebar-bottom a {
+            color: #d7bba0;
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px 45px 50px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .breadcrumb {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .breadcrumb span {
+            color: var(--brown);
+            font-weight: 700;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--brown);
+            font-size: 12px;
+        }
+
+        .topbar-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--brown);
+            color: var(--gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            overflow: hidden;
+        }
+
+        .topbar-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* HERO */
+
+        .welcome-banner {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(115deg, #39271f, #72513c);
+            color: white;
+            border-radius: 18px;
+            padding: 35px 40px;
+            margin-bottom: 30px;
+        }
+
+        .welcome-banner::after {
+            content: "N";
+            position: absolute;
+            right: 35px;
+            top: -75px;
+            font-family: 'Playfair Display', serif;
+            font-size: 260px;
+            color: rgba(255,255,255,0.045);
+            pointer-events: none;
+        }
+
+        .eyebrow {
+            color: #a17b52;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .welcome-banner .eyebrow {
+            color: var(--gold);
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .welcome-banner h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(27px, 4vw, 38px);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .welcome-banner p {
+            color: #e0d2c5;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 550px;
+        }
+
+        /* FLASH */
+
+        .flash {
+            padding: 14px 17px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+
+        .flash.success {
+            background: #e7f4e8;
+            color: #28683a;
+        }
+
+        .flash.danger {
+            background: #fae9e7;
+            color: #a12d24;
+        }
+
+        .flash.warning {
+            background: #fff3d9;
+            color: #805b16;
+        }
+
+        .flash.info {
+            background: #e7effa;
+            color: #28527a;
+        }
+
+        /* PROFILE OVERVIEW */
+
+        .profile-overview {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 28px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .large-avatar {
+            width: 105px;
+            height: 105px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: var(--brown);
+            border: 5px solid #f0e5d8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+        }
+
+        .large-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-details {
+            flex: 1;
+        }
+
+        .profile-details h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-bottom: 7px;
+        }
+
+        .profile-details p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .customer-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #f5eee5;
+            color: var(--brown);
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* SECTION HEADINGS */
+
+        .section-heading {
+            margin-bottom: 18px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 600;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 6px;
+            line-height: 1.7;
+        }
+
+        /* PANELS */
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 27px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 20px rgba(48,37,31,0.025);
+        }
+
+        .panel h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .panel-description {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .panel-tag {
+            display: inline-block;
+            color: #9b744e;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        /* FORMS */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+            color: #554439;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 15px;
+            background: #fdfbf8;
+            border: 1px solid #e9dfd4;
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--text);
+            transition: 0.2s;
+        }
+
+        .form-group textarea {
+            min-height: 105px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #a9825d;
+            box-shadow: 0 0 0 3px rgba(169,130,93,0.1);
+        }
+
+        .form-help {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.6;
+            margin-top: 7px;
+        }
+
+        .save-btn {
+            border: none;
+            background: var(--brown);
+            color: white;
+            padding: 14px 23px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .save-btn:hover {
+            background: var(--brown-dark);
+            transform: translateY(-1px);
+        }
+
+        /* PHOTO STUDIO */
+
+        .photo-studio {
+            text-align: center;
+        }
+
+        .photo-preview {
+            width: 155px;
+            height: 155px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            border: 6px solid #f2e7da;
+            background: #f8f2eb;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--brown);
+            font-family: 'Playfair Display', serif;
+            font-size: 54px;
+        }
+
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-buttons {
+            display: grid;
+            gap: 10px;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 13px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--brown);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #f7f0e7;
+            border-color: var(--gold);
+        }
+
+        .action-btn.primary {
+            background: var(--brown);
+            border-color: var(--brown);
+            color: white;
+        }
+
+        .action-btn.primary:hover {
+            background: var(--brown-dark);
+        }
+
+        .photo-note {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.7;
+            margin-top: 17px;
+        }
+
+        /* CAMERA */
+
+        .camera-box {
+            display: none;
+            background: #251b16;
+            padding: 14px;
+            border-radius: 12px;
+            margin-top: 18px;
+        }
+
+        .camera-box video {
+            width: 100%;
+            max-height: 300px;
+            display: block;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #100d0b;
+        }
+
+        .camera-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .camera-controls button {
+            padding: 11px 7px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .capture-btn {
+            grid-column: 1 / -1;
+            background: var(--gold);
+            color: var(--brown-dark);
+        }
+
+        .switch-btn,
+        .close-btn {
+            background: #49382e;
+            color: white;
+        }
+
+        .selected-controls {
+            display: none;
+            margin-top: 17px;
+        }
+
+        .selected-controls .save-btn {
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .cancel-btn {
+            width: 100%;
+            background: #f3ece4;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            color: var(--brown);
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .privacy-note {
+            background: #f8f3ec;
+            border-left: 3px solid var(--gold);
+            padding: 14px 16px;
+            border-radius: 5px;
+            color: #756454;
+            font-size: 11px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .history-link {
+            display: inline-block;
+            color: var(--brown);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 12px 16px;
+            border: 1px solid #e5d7c8;
+            border-radius: 8px;
+            background: #fffaf5;
+        }
+
+        .history-link:hover {
+            background: #f3e8dc;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1050px) {
+            .main {
+                padding: 30px 25px;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .brand {
+                padding-bottom: 15px;
+            }
+
+            .nav-label {
+                display: none;
+            }
+
+            .sidebar a {
+                display: inline-flex;
+                padding: 10px;
+                margin: 3px;
+                font-size: 11px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 5px;
+                padding-top: 5px;
+            }
+
+            .main {
+                padding: 23px 16px 35px;
+            }
+
+            .welcome-banner {
+                padding: 27px 23px;
+            }
+
+            .welcome-banner::after {
+                right: -15px;
+                font-size: 180px;
+            }
+
+            .profile-overview {
+                padding: 20px;
+                gap: 15px;
+            }
+
+            .large-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 30px;
+            }
+
+            .profile-details h2 {
+                font-size: 19px;
+            }
+
+            .panel {
+                padding: 21px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .profile-overview {
+                align-items: flex-start;
+            }
+
+            .topbar-right span {
+                display: none;
+            }
+        }
+        /* REMOVE PROFILE PHOTO BUTTON */
+
+.remove-photo-form {
+    margin-top: 18px;
+    width: 100%;
+}
+
+.remove-photo-btn {
+    width: 100%;
+    padding: 13px 18px;
+    border: 1px solid #b85c50;
+    border-radius: 10px;
+    background: transparent;
+    color: #a94438;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.remove-photo-btn:hover {
+    background: #a94438;
+    color: #ffffff;
+    border-color: #a94438;
+}
+/* ACCOUNT SECURITY */
+
+.security-panel {
+    position: relative;
+    overflow: hidden;
+}
+
+.security-panel .panel-tag {
+    color: #a47b4f;
+}
+
+.security-panel input {
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.security-panel input:focus {
+    outline: none;
+    border-color: #a47b4f;
+    box-shadow: 0 0 0 3px rgba(164, 123, 79, 0.12);
+}
+
+.security-panel .save-btn {
+    margin-top: 10px;
+}
+/* PASSWORD SHOW / HIDE */
+
+.password-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-input-wrapper input {
+    width: 100%;
+    padding-right: 50px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #604333;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 6px;
+    z-index: 2;
+}
+
+.password-toggle:hover {
+    color: #b18a5a;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #b18a5a;
+    border-radius: 5px;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>NjeriAnt</h2>
+            <p>Beauty & Wellness</p>
+        </div>
+
+        <div class="nav-label">CUSTOMER MENU</div>
+
+        <a href="{{ url_for('customer.dashboard') }}">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('services.list_services') }}">
+            <span class="nav-icon">✧</span>
+            Explore Services
+        </a>
+
+        <a href="{{ url_for('customer.dashboard') }}">
+            <span class="nav-icon">▦</span>
+            My Appointments
+        </a>
+
+        <a href="{{ url_for('customer.payments') }}">
+            <span class="nav-icon">◇</span>
+            My Payments
+        </a>
+
+        <a href="{{ url_for('customer.profile') }}" class="active">
+            <span class="nav-icon">♙</span>
+            My Profile
+        </a>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('auth.logout') }}">
+                <span class="nav-icon">↪</span>
+                Sign Out
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <div class="breadcrumb">
+                Customer Portal / <span>My Profile</span>
+            </div>
+
+            <div class="topbar-right">
+                <span>Welcome back</span>
+
+                <div class="topbar-avatar">
+                    {% if user.profile_image %}
+                        <img
+                            src="{{ url_for('static', filename='profile_pictures/' + user.profile_image) }}"
+                            alt="Profile"
+                        >
+                    {% else %}
+                        {{ (user.full_name or 'C')[0]|upper }}
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- WELCOME BANNER -->
+
+        <section class="welcome-banner">
+
+            <div class="eyebrow">YOUR PERSONAL SPACE</div>
+
+            <h1>My Profile</h1>
+
+            <p>
+                Your NjeriAnt experience, beautifully personalised.
+                Manage your account, beauty preferences and personal
+                comfort settings in one place.
+            </p>
+
+        </section>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- PROFILE OVERVIEW -->
+
+        <section class="profile-overview">
+
+            <div class="large-avatar">
+
+                {% if user.profile_image %}
+                    <img
+                        src="{{ url_for('static', filename='profile_pictures/' + user.profile_image) }}"
+                        alt="Customer profile picture"
+                    >
+                {% else %}
+                    {{ (user.full_name or 'C')[0]|upper }}
+                {% endif %}
+
+            </div>
+
+            <div class="profile-details">
+
+                <h2>{{ user.full_name }}</h2>
+
+                <p>{{ user.email }}</p>
+
+                <span class="customer-badge">
+    NjeriAnt Customer
+</span>
+
+</div>
+
+</section>
+
+
+<!-- PERSONAL INFORMATION AND PHOTO -->
+
+<div class="section-heading">
+    <h2>Account Settings</h2>
+    <p>Manage your contact details and profile photograph.</p>
+</div>
+
+<div class="content-grid">
+
+    <!-- PERSONAL INFORMATION -->
+
+    <section class="panel">
+
+        <span class="panel-tag">ACCOUNT DETAILS</span>
+
+        <h3>Personal Information</h3>
+
+        <p class="panel-description">
+            Keep your contact information accurate so we can
+            communicate with you about your appointments.
+        </p>
+
+        <form method="POST" action="{{ url_for('customer.profile') }}">
+
+            <div class="form-group">
+                <label for="full_name">Full Name</label>
+                <input
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    value="{{ user.full_name or '' }}"
+                    maxlength="120"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ user.email or '' }}"
+                    maxlength="150"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    value="{{ user.phone or '' }}"
+                    placeholder="Enter your phone number"
+                >
+            </div>
+
+            <button type="submit" class="save-btn">
+                Save Personal Details
+            </button>
+
+        </form>
+
+    </section>
+<!-- ACCOUNT SECURITY -->
+
+<section class="panel security-panel">
+
+    <span class="panel-tag">ACCOUNT SECURITY</span>
+
+    <h3>Change Password</h3>
+
+    <p class="panel-description">
+        Keep your NjeriAnt account secure by updating your password.
+    </p>
+
+    <form
+        method="POST"
+        action="{{ url_for('customer.change_password') }}"
+    >
+<div class="form-group">
+
+    <label for="current_password">
+        Current Password
+    </label>
+
+    <div class="password-input-wrapper">
+        <input
+            type="password"
+            id="current_password"
+            name="current_password"
+            placeholder="Enter your current password"
+            autocomplete="current-password"
+            required
+        >
+
+        <button
+            type="button"
+            class="password-toggle"
+            data-target="current_password"
+            aria-label="Show current password"
+        >
+            <span class="eye-icon">👁</span>
+        </button>
+    </div>
+
+</div>
+
+<div class="form-group">
+
+    <label for="new_password">
+        New Password
+    </label>
+
+    <div class="password-input-wrapper">
+        <input
+            type="password"
+            id="new_password"
+            name="new_password"
+            placeholder="At least 8 characters"
+            minlength="8"
+            autocomplete="new-password"
+            required
+        >
+
+        <button
+            type="button"
+            class="password-toggle"
+            data-target="new_password"
+            aria-label="Show new password"
+        >
+            <span class="eye-icon">👁</span>
+        </button>
+    </div>
+
+</div>
+
+<div class="form-group">
+
+    <label for="confirm_password">
+        Confirm New Password
+    </label>
+
+    <div class="password-input-wrapper">
+        <input
+            type="password"
+            id="confirm_password"
+            name="confirm_password"
+            placeholder="Re-enter your new password"
+            minlength="8"
+            autocomplete="new-password"
+            required
+        >
+
+        <button
+            type="button"
+            class="password-toggle"
+            data-target="confirm_password"
+            aria-label="Show confirmed password"
+        >
+            <span class="eye-icon">👁</span>
+        </button>
+    </div>
+
+</div>
+
+        <button type="submit" class="save-btn">
+            Update Password
+        </button>
+
+    </form>
+
+</section>
+
+<!-- PROFILE PHOTO -->
+
+<section class="panel photo-studio">
+
+    <span class="panel-tag">YOUR IMAGE</span>
+
+    <h3>Profile Photo</h3>
+
+    <p class="panel-description">
+        Choose a picture from your gallery or take a new
+        photograph using your camera.
+    </p>
+
+    <div class="photo-preview">
+
+        {% if user.profile_image %}
+
+            <img
+                src="{{ url_for('static', filename='profile_pictures/' + user.profile_image) }}"
+                id="profilePreview"
+                alt="Profile picture"
+            >
+
+        {% else %}
+
+            <div id="photoPlaceholder">
+                {{ (user.full_name or 'N')[0]|upper }}
+            </div>
+
+            <img
+                id="profilePreview"
+                alt="Profile preview"
+                hidden
+            >
+
+        {% endif %}
+
+    </div>
+
+    <form
+        method="POST"
+        action="{{ url_for('customer.upload_profile_picture') }}"
+        enctype="multipart/form-data"
+        id="photoForm"
+    >
+
+        <input
+            type="file"
+            name="profile_image"
+            id="profileImageInput"
+            accept="image/png,image/jpeg,image/webp"
+            hidden
+        >
+
+        <div class="photo-buttons">
+
+            <button
+                type="button"
+                id="galleryButton"
+                class="action-btn"
+            >
+                Choose from Gallery
+            </button>
+
+            <button
+                type="button"
+                id="cameraButton"
+                class="action-btn"
+            >
+                Open Camera
+            </button>
+
+        </div>
+
+        <div id="cameraPanel" class="camera-box">
+
+            <video
+                id="cameraVideo"
+                autoplay
+                playsinline
+            ></video>
+
+            <div class="camera-controls">
+
+                <button
+                    type="button"
+                    id="switchCameraButton"
+                    class="switch-btn"
+                >
+                    Switch Camera
+                </button>
+
+                <button
+                    type="button"
+                    id="closeCameraButton"
+                    class="close-btn"
+                >
+                    Close Camera
+                </button>
+
+                <button
+                    type="button"
+                    id="captureButton"
+                    class="capture-btn"
+                >
+                    Capture Photo
+                </button>
+
+            </div>
+
+        </div>
+
+        <canvas id="photoCanvas" hidden></canvas>
+
+        <div
+            id="selectedImageControls"
+            class="selected-controls"
+        >
+
+            <button type="submit" class="save-btn">
+                Save Profile Photo
+            </button>
+
+            <button
+                type="button"
+                id="cancelPictureButton"
+                class="cancel-btn"
+            >
+                Cancel
+            </button>
+
+        </div>
+
+    </form>
+
+    {% if user.profile_image %}
+
+    <form
+        method="POST"
+        action="{{ url_for('customer.remove_profile_picture') }}"
+        onsubmit="return confirm('Are you sure you want to remove your profile photo?');"
+        class="remove-photo-form"
+    >
+
+        <button
+            type="submit"
+            class="remove-photo-btn"
+        >
+            Remove Profile Photo
+        </button>
+
+    </form>
+
+    {% endif %}
+
+    <p class="photo-note">
+        JPG, PNG or WEBP. Maximum file size: 5 MB.
+    </p>
+
+</section>
+
+</div>
+
+<!-- APPOINTMENT PREFERENCES -->
+
+<div class="section-heading">
+    <h2>Your Appointment Preferences</h2>
+    <p>
+        Tell us how you prefer to receive services and
+        appointment reminders.
+    </p>
+</div>
+
+<section class="panel">
+
+    <span class="panel-tag">PERSONALISE YOUR VISITS</span>
+
+    <h3>Appointment Preferences</h3>
+
+    <p class="panel-description">
+        Set your preferred branch, stylist, service arrangement
+        and reminder channel.
+    </p>
+
+    <form
+        method="POST"
+        action="{{ url_for('customer.update_preferences') }}"
+    >
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="preferred_branch_id">Preferred Branch</label>
+
+                <select
+                    id="preferred_branch_id"
+                    name="preferred_branch_id"
+                >
+                    <option value="">No preferred branch</option>
+
+                    {% for branch in branches %}
+                        <option
+                            value="{{ branch.id }}"
+                            {% if user.preferred_branch_id == branch.id %}selected{% endif %}
+                        >
+                            {{ branch.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="preferred_staff_id">
+                    Preferred Stylist / Specialist
+                </label>
+
+                <select
+                    id="preferred_staff_id"
+                    name="preferred_staff_id"
+                >
+                    <option value="">No preferred specialist</option>
+
+                    {% for member in staff_members %}
+                        <option
+                            value="{{ member.id }}"
+                            data-branch="{{ member.branch_id }}"
+                            {% if user.preferred_staff_id == member.id %}selected{% endif %}
+                        >
+                            {{ member.user.full_name }} — {{ member.position }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="preferred_service_mode">
+                    Preferred Service Mode
+                </label>
+
+                <select
+                    id="preferred_service_mode"
+                    name="preferred_service_mode"
+                >
+                    <option
+                        value="In-Salon"
+                        {% if user.preferred_service_mode == 'In-Salon' %}selected{% endif %}
+                    >
+                        In-Salon
+                    </option>
+
+                    <option
+                        value="Home/Mobile"
+                        {% if user.preferred_service_mode == 'Home/Mobile' %}selected{% endif %}
+                    >
+                        Home / Mobile
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="reminder_channel">
+                    Appointment Reminder Method
+                </label>
+
+                <select
+                    id="reminder_channel"
+                    name="reminder_channel"
+                >
+                    <option
+                        value="SMS"
+                        {% if user.reminder_channel == 'SMS' %}selected{% endif %}
+                    >SMS</option>
+
+                    <option
+                        value="WhatsApp"
+                        {% if user.reminder_channel == 'WhatsApp' %}selected{% endif %}
+                    >WhatsApp</option>
+
+                    <option
+                        value="Email"
+                        {% if user.reminder_channel == 'Email' %}selected{% endif %}
+                    >Email</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="save-btn">
+            Save Appointment Preferences
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- HAIR AND BEAUTY PROFILE -->
+
+<div class="section-heading">
+    <h2>Hair & Beauty Profile</h2>
+    <p>
+        Help our specialists understand your beauty preferences
+        before your next visit.
+    </p>
+</div>
+
+<section class="panel">
+
+    <span class="panel-tag">YOUR BEAUTY PROFILE</span>
+
+    <h3>Beauty Preferences</h3>
+
+    <p class="panel-description">
+        Share the styles, treatments and beauty choices you enjoy.
+        All these fields are optional.
+    </p>
+
+    <form
+        method="POST"
+        action="{{ url_for('customer.update_preferences') }}"
+    >
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="hair_type">Hair Type</label>
+
+                <select id="hair_type" name="hair_type">
+                    <option value="">Select hair type</option>
+
+                    {% for option in [
+                        'Natural',
+                        'Relaxed',
+                        'Textured',
+                        'Curly',
+                        'Coily',
+                        'Straight',
+                        'Wavy',
+                        'Locs',
+                        'Other'
+                    ] %}
+                        <option
+                            value="{{ option }}"
+                            {% if user.hair_type == option %}selected{% endif %}
+                        >
+                            {{ option }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="favourite_styles">
+                    Favourite Hairstyles / Styles
+                </label>
+
+                <input
+                    type="text"
+                    id="favourite_styles"
+                    name="favourite_styles"
+                    value="{{ user.favourite_styles or '' }}"
+                    placeholder="e.g. Knotless braids, bob cut"
+                >
+            </div>
+
+            <div class="form-group full-width">
+                <label for="hair_preferences">Hair Preferences</label>
+
+                <textarea
+                    id="hair_preferences"
+                    name="hair_preferences"
+                    placeholder="Describe your preferred hair treatments, products or styling choices..."
+                >{{ user.hair_preferences or '' }}</textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="skin_preferences">Skin Preferences</label>
+
+                <textarea
+                    id="skin_preferences"
+                    name="skin_preferences"
+                    placeholder="Describe your skincare or facial treatment preferences..."
+                >{{ user.skin_preferences or '' }}</textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="nail_preferences">Nail Preferences</label>
+
+                <textarea
+                    id="nail_preferences"
+                    name="nail_preferences"
+                    placeholder="Describe your preferred nail shapes, colours or treatments..."
+                >{{ user.nail_preferences or '' }}</textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="beauty_notes">Other Beauty Notes</label>
+
+                <textarea
+                    id="beauty_notes"
+                    name="beauty_notes"
+                    placeholder="Anything else you would like our beauty team to know..."
+                >{{ user.beauty_notes or '' }}</textarea>
+            </div>
+
+        </div>
+
+        <button type="submit" class="save-btn">
+            Save Beauty Profile
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- SAFETY INFORMATION -->
+
+<div class="section-heading">
+    <h2>Your Safety & Wellbeing</h2>
+    <p>
+        Tell us about sensitivities or allergies that may affect
+        the treatments you receive.
+    </p>
+</div>
+
+<section class="panel">
+
+    <span class="panel-tag">YOUR SAFETY MATTERS</span>
+
+    <h3>Allergies & Sensitivities</h3>
+
+    <p class="panel-description">
+        This information can help authorised staff take
+        appropriate precautions during your service.
+    </p>
+
+    <div class="privacy-note">
+        Your safety information should only be accessed by
+        authorised staff who need it to provide safe services.
+        Please tell your specialist about important allergies
+        before treatment as well.
+    </div>
+
+    <form
+        method="POST"
+        action="{{ url_for('customer.update_preferences') }}"
+    >
+
+        <div class="form-group">
+            <label for="allergies">Known Allergies</label>
+
+            <textarea
+                id="allergies"
+                name="allergies"
+                placeholder="List any known allergies or write None..."
+            >{{ user.allergies or '' }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="sensitivities">
+                Skin or Product Sensitivities
+            </label>
+
+            <textarea
+                id="sensitivities"
+                name="sensitivities"
+                placeholder="Describe any product or treatment sensitivities..."
+            >{{ user.sensitivities or '' }}</textarea>
+        </div>
+
+        <button type="submit" class="save-btn">
+            Save Safety Information
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- COMFORT AND ACCESSIBILITY -->
+
+<div class="section-heading">
+    <h2>Your Comfort</h2>
+    <p>
+        Let us know how we can make your experience more
+        comfortable and accessible.
+    </p>
+</div>
+
+<section class="panel">
+
+    <span class="panel-tag">YOUR EXPERIENCE</span>
+
+    <h3>Comfort & Accessibility</h3>
+
+    <p class="panel-description">
+        Share any requirements or personal preferences that
+        could help us make your visit more comfortable.
+    </p>
+
+    <form
+        method="POST"
+        action="{{ url_for('customer.update_preferences') }}"
+    >
+
+        <div class="form-group">
+            <label for="accessibility_notes">
+                Accessibility Requirements
+            </label>
+
+            <textarea
+                id="accessibility_notes"
+                name="accessibility_notes"
+                placeholder="Share any accessibility requirements..."
+            >{{ user.accessibility_notes or '' }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="comfort_preferences">
+                Personal Comfort Preferences
+            </label>
+
+            <textarea
+                id="comfort_preferences"
+                name="comfort_preferences"
+                placeholder="Tell us how we can make your salon visit more comfortable..."
+            >{{ user.comfort_preferences or '' }}</textarea>
+        </div>
+
+        <button type="submit" class="save-btn">
+            Save Comfort Preferences
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- APPOINTMENT HISTORY -->
+
+<section class="panel">
+
+    <span class="panel-tag">YOUR JOURNEY</span>
+
+    <h3>Your Appointment History</h3>
+
+    <p class="panel-description">
+        View your previous appointments, upcoming visits and
+        booking updates from your customer dashboard.
+    </p>
+
+    <a
+        href="{{ url_for('customer.dashboard') }}"
+        class="history-link"
+    >
+        View My Appointments →
+    </a>
+
+</section>
+
+</main>
+
+</div>
+
+
+<script>
+const imageInput = document.getElementById("profileImageInput");
+const galleryButton = document.getElementById("galleryButton");
+const cameraButton = document.getElementById("cameraButton");
+const cameraPanel = document.getElementById("cameraPanel");
+const cameraVideo = document.getElementById("cameraVideo");
+const captureButton = document.getElementById("captureButton");
+const switchCameraButton = document.getElementById("switchCameraButton");
+const closeCameraButton = document.getElementById("closeCameraButton");
+const photoCanvas = document.getElementById("photoCanvas");
+const profilePreview = document.getElementById("profilePreview");
+const photoPlaceholder = document.getElementById("photoPlaceholder");
+const selectedImageControls = document.getElementById("selectedImageControls");
+const cancelPictureButton = document.getElementById("cancelPictureButton");
+
+let cameraStream = null;
+let facingMode = "user";
+let imageObjectURL = null;
+
+galleryButton.addEventListener("click", () => {
+    imageInput.click();
+});
+
+imageInput.addEventListener("change", () => {
+    const file = imageInput.files[0];
+
+    if (file) {
+        showPreview(file);
+        stopCamera();
+    }
+});
+
+function showPreview(file) {
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please choose a valid image.");
+        imageInput.value = "";
+        return;
+    }
+
+    if (imageObjectURL) {
+        URL.revokeObjectURL(imageObjectURL);
+    }
+
+    imageObjectURL = URL.createObjectURL(file);
+
+    profilePreview.src = imageObjectURL;
+    profilePreview.hidden = false;
+
+    if (photoPlaceholder) {
+        photoPlaceholder.style.display = "none";
+    }
+
+    selectedImageControls.style.display = "block";
+}
+
+async function startCamera() {
+
+    try {
+
+        if (!navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia) {
+            alert("Camera access is not supported by this browser or connection.");
+            return;
+        }
+
+        stopCamera();
+
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: {
+                facingMode: facingMode
+            },
+            audio: false
+        });
+
+        cameraVideo.srcObject = cameraStream;
+        cameraPanel.style.display = "block";
+
+        await cameraVideo.play();
+
+    } catch (error) {
+
+        alert(
+            "Unable to access the camera. Please allow camera permission or choose a photo from your gallery."
+        );
+
+        stopCamera();
+    }
+}
+
+cameraButton.addEventListener("click", startCamera);
+
+switchCameraButton.addEventListener("click", () => {
+
+    facingMode =
+        facingMode === "user" ? "environment" : "user";
+
+    startCamera();
+});
+
+captureButton.addEventListener("click", () => {
+
+    if (!cameraVideo.videoWidth) {
+    alert("Camera is not ready yet. Please try again.");
+    return;
+}
+
+photoCanvas.width = cameraVideo.videoWidth;
+photoCanvas.height = cameraVideo.videoHeight;
+
+const context = photoCanvas.getContext("2d");
+
+context.drawImage(
+    cameraVideo,
+    0,
+    0,
+    photoCanvas.width,
+    photoCanvas.height
+);
+
+photoCanvas.toBlob(blob => {
+
+    if (!blob) {
+        alert("Could not capture the photo. Please try again.");
+        return;
+    }
+
+    const capturedFile = new File(
+        [blob],
+        "profile-photo.jpg",
+        { type: "image/jpeg" }
+    );
+
+    const dataTransfer = new DataTransfer();
+
+    dataTransfer.items.add(capturedFile);
+
+    imageInput.files = dataTransfer.files;
+
+    showPreview(capturedFile);
+
+    stopCamera();
+
+}, "image/jpeg", 0.9);
+});
+
+
+function stopCamera() {
+
+    if (cameraStream) {
+
+        cameraStream.getTracks().forEach(track => {
+            track.stop();
+        });
+
+        cameraStream = null;
+    }
+
+    cameraVideo.srcObject = null;
+    cameraPanel.style.display = "none";
+}
+
+
+closeCameraButton.addEventListener("click", stopCamera);
+
+
+cancelPictureButton.addEventListener("click", () => {
+
+    imageInput.value = "";
+
+    selectedImageControls.style.display = "none";
+
+    stopCamera();
+
+    window.location.reload();
+});
+
+
+document.getElementById("photoForm").addEventListener("submit", event => {
+
+    if (!imageInput.files.length) {
+
+        event.preventDefault();
+
+        alert("Please choose or capture a profile photo first.");
+    }
+});
+
+
+window.addEventListener("beforeunload", () => {
+
+    stopCamera();
+
+    if (imageObjectURL) {
+        URL.revokeObjectURL(imageObjectURL);
+    }
+});
+
+
+// FILTER STYLISTS BY SELECTED BRANCH
+
+const branchSelect = document.getElementById("preferred_branch_id");
+const staffSelect = document.getElementById("preferred_staff_id");
+
+const originalStaffOptions = Array.from(
+    staffSelect.options
+).map(option => ({
+    value: option.value,
+    text: option.text,
+    branch: option.dataset.branch || "",
+    selected: option.selected
+}));
+
+
+function filterStaffByBranch() {
+
+    const selectedBranch = branchSelect.value;
+    const selectedStaff = staffSelect.value;
+
+    staffSelect.innerHTML = "";
+
+    originalStaffOptions.forEach(option => {
+
+        if (
+            option.value === "" ||
+            selectedBranch === "" ||
+            option.branch === selectedBranch
+        ) {
+
+            const newOption = document.createElement("option");
+
+            newOption.value = option.value;
+            newOption.textContent = option.text;
+
+            if (option.branch) {
+                newOption.dataset.branch = option.branch;
+            }
+
+            if (
+                option.value === selectedStaff &&
+                (selectedBranch === "" ||
+                 option.branch === selectedBranch)
+            ) {
+                newOption.selected = true;
+            }
+
+            staffSelect.appendChild(newOption);
+        }
+
+    });
+
+    if (
+        selectedStaff &&
+        !Array.from(staffSelect.options).some(
+            option => option.value === selectedStaff
+        )
+    ) {
+        staffSelect.value = "";
+    }
+}
+
+
+branchSelect.addEventListener("change", filterStaffByBranch);
+
+filterStaffByBranch();
+
+// PASSWORD SHOW / HIDE
+
+document.querySelectorAll(".password-toggle").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        const targetId = this.dataset.target;
+        const passwordInput = document.getElementById(targetId);
+        const eyeIcon = this.querySelector(".eye-icon");
+
+        if (!passwordInput) {
+            return;
+        }
+
+        if (passwordInput.type === "password") {
+
+            passwordInput.type = "text";
+            eyeIcon.textContent = "🙈";
+            this.setAttribute("aria-label", "Hide password");
+
+        } else {
+
+            passwordInput.type = "password";
+            eyeIcon.textContent = "👁";
+            this.setAttribute("aria-label", "Show password");
+
+        }
+
+    });
+
+});
+
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const branchSelect = document.getElementById("preferred_branch_id");
+    const staffSelect = document.getElementById("preferred_staff_id");
+
+    if (!branchSelect || !staffSelect) return;
+
+    function filterStaffByBranch() {
+
+        const selectedBranch = branchSelect.value;
+        const staffOptions = staffSelect.querySelectorAll("option");
+
+        staffOptions.forEach(option => {
+
+            if (!option.value) {
+                option.hidden = false;
+                return;
+            }
+
+            const staffBranch = option.dataset.branch;
+
+            option.hidden = selectedBranch !== "" &&
+                            staffBranch !== selectedBranch;
+        });
+
+        const selectedOption = staffSelect.options[staffSelect.selectedIndex];
+
+        if (selectedOption && selectedOption.hidden) {
+            staffSelect.value = "";
+        }
+    }
+
+    branchSelect.addEventListener("change", filterStaffByBranch);
+
+    filterStaffByBranch();
+
+});
+</script>
+
+</body>
+</html>
+    
+                
+
+        
+
+        

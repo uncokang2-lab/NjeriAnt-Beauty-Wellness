@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NjeriAnt | Beauty & Wellness</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/home.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+
+    <a href="/" class="brand">
+        <span class="brand-mark">N</span>
+        <span class="brand-text">
+            <strong>NJERIANT</strong>
+            <small>Beauty & Wellness</small>
+        </span>
+    </a>
+
+    <nav class="main-navigation">
+        <ul class="nav-links">
+            <li><a href="/" class="active">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#team">Our Team</a></li>
+            <li><a href="#booking">Contact</a></li>
+        </ul>
+    </nav>
+
+   <div class="account-actions">
+
+    {% if current_user.is_authenticated %}
+
+        {% if current_user.role == 'admin' %}
+
+            <a href="{{ url_for('admin.dashboard') }}"
+               class="account-login">
+                Admin Dashboard
+            </a>
+
+        {% elif current_user.role == 'staff' %}
+
+            <a href="{{ url_for('management.appointments') }}"
+               class="account-login">
+                Staff Dashboard
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('customer.dashboard') }}"
+               class="account-login">
+                Dashboard
+            </a>
+
+        {% endif %}
+
+        <a href="{{ url_for('auth.logout') }}"
+           class="account-register">
+            Log Out
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('auth.login') }}"
+           class="account-login">
+            Log In
+        </a>
+
+        <a href="{{ url_for('auth.register') }}"
+           class="account-register">
+            Get Started
+        </a>
+
+    {% endif %}
+
+</div>
+
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+            <span></span>
+            Beauty · Wellness · Confidence
+            <span></span>
+        </div>
+
+        <h1>
+            Discover Your<br>
+            Beauty.
+            <em>Embrace Yourself.</em>
+        </h1>
+
+        <p>
+            Experience a place where beauty meets relaxation.
+            From stunning hairstyles and grooming to rejuvenating
+            treatments, we are here to help you feel your absolute best.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="#services" class="primary-button">
+                Explore Services →
+            </a>
+
+            {% if current_user.is_authenticated %}
+
+                <a href="{{ url_for('customer.dashboard') }}"
+                   class="secondary-button">
+                    My Dashboard
+                </a>
+
+            {% else %}
+
+                <a href="{{ url_for('auth.register') }}"
+                   class="secondary-button">
+                    Book Your Experience
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- HERO IMAGE -->
+    <div class="hero-image">
+
+        <img src="{{ url_for('static', filename='images/salon-hero.jpg') }}"
+             alt="NjeriAnt beauty salon experience">
+
+        <div class="hero-image-overlay"></div>
+
+        <div class="hero-image-caption">
+            <span>YOUR BEAUTY, OUR PASSION</span>
+            <h3>Look Good.<br>Feel Beautiful.</h3>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+
+    <div class="services-heading">
+
+        <div class="section-label">Our Services</div>
+
+        <h2>Elevate Your Beauty</h2>
+
+        <p>
+            Discover thoughtfully curated beauty, grooming and wellness
+            services delivered with care, expertise and attention to every detail.
+        </p>
+
+    </div>
+
+    <div class="services-grid">
+
+        <!-- HAIR STYLING -->
+        <div class="service-card">
+
+            <div class="service-image">
+                <img src="{{ url_for('static', filename='images/hair-styling.jpg') }}"
+                     alt="Professional hair styling and braiding">
+            </div>
+
+            <div class="service-card-content">
+                <h3>Hair Styling</h3>
+
+                <a href="{{ url_for('services.list_services') }}"
+                   class="service-link">
+                    Learn More →
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- NAIL CARE -->
+        <div class="service-card">
+
+            <div class="service-image">
+                <img src="{{ url_for('static', filename='images/nail-care.jpg') }}"
+                     alt="Professional manicure and nail care">
+            </div>
+
+            <div class="service-card-content">
+                <h3>Nail Care</h3>
+
+                <a href="{{ url_for('services.list_services') }}"
+                   class="service-link">
+                    Learn More →
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- FACIALS -->
+        <div class="service-card">
+
+            <div class="service-image">
+                <img src="{{ url_for('static', filename='images/facials.jpg') }}"
+                     alt="Facial and skincare treatment">
+            </div>
+
+            <div class="service-card-content">
+                <h3>Facials & Skincare</h3>
+
+                <a href="{{ url_for('services.list_services') }}"
+                   class="service-link">
+                    Learn More →
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- MAKEUP -->
+        <div class="service-card">
+
+            <div class="service-image">
+                <img src="{{ url_for('static', filename='images/makeup.jpg') }}"
+                     alt="Professional makeup artistry">
+            </div>
+
+            <div class="service-card-content">
+                <h3>Makeup Artistry</h3>
+
+                <a href="{{ url_for('services.list_services') }}"
+                   class="service-link">
+                    Learn More →
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- BROWS & LASHES -->
+        <div class="service-card">
+
+            <div class="service-image">
+                <img src="{{ url_for('static', filename='images/brows-lashes.jpg') }}"
+                     alt="Eyebrow and eyelash beauty treatment">
+            </div>
+
+            <div class="service-card-content">
+                <h3>Brows & Lashes</h3>
+
+                <a href="{{ url_for('services.list_services') }}"
+                   class="service-link">
+                    Learn More →
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- SPA & MASSAGE -->
+        <div class="service-card">
+
+            <div class="service-image">
+                <img src="{{ url_for('static', filename='images/spa.jpg') }}"
+                     alt="Spa and massage wellness experience">
+            </div>
+
+            <div class="service-card-content">
+                <h3>Spa & Massage</h3>
+
+                <a href="{{ url_for('services.list_services') }}"
+                   class="service-link">
+                    Learn More →
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- BARBERSHOP -->
+        <div class="service-card">
+
+            <div class="service-image">
+                <img src="{{ url_for('static', filename='images/barbershop.png') }}"
+                     alt="Professional barber giving a men's haircut">
+            </div>
+
+            <div class="service-card-content">
+                <h3>Barbershop & Grooming</h3>
+
+                <a href="{{ url_for('services.list_services') }}"
+                   class="service-link">
+                    Learn More →
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+
+    <div class="about-content">
+
+        <div class="section-label">
+            Welcome to NjeriAnt
+        </div>
+
+        <h2>Beauty Beyond Appearance</h2>
+
+        <p>
+            At NjeriAnt Beauty & Wellness, we believe beauty is more
+            than just how you look. It's how you feel.
+        </p>
+
+        <p>
+            We bring together expert care, creativity, comfort and
+            quality service to create an experience worth coming back for.
+            From hair and grooming to relaxation, there's something
+            for everyone.
+        </p>
+
+        <a href="#services" class="primary-button">
+            Explore Our Services →
+        </a>
+
+    </div>
+
+    <div class="about-image">
+
+        <img src="{{ url_for('static', filename='images/salon-about.jpg') }}"
+             alt="NjeriAnt beauty and wellness salon interior">
+
+    </div>
+
+</section>
+
+
+<!-- TEAM SECTION -->
+<section class="team-section" id="team">
+
+    <div class="team-image">
+
+        <img src="{{ url_for('static', filename='images/salon-team.png') }}"
+             alt="NjeriAnt salon and barbershop team in branded uniforms">
+
+    </div>
+
+    <div class="team-content">
+
+        <div class="section-label">
+            Meet Our Team
+        </div>
+
+        <h2>Beauty in Expert Hands</h2>
+
+        <p>
+            Our team brings together creativity, skill and passion
+            to make every visit special.
+        </p>
+
+        <p>
+            From talented hairstylists and beauty professionals
+            to skilled barbers, we are dedicated to making every
+            client feel welcomed, confident, comfortable and cared for.
+        </p>
+
+        <a href="#booking" class="primary-button">
+            Meet Our Team →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- BOOKING BANNER -->
+<section class="booking-section" id="booking">
+
+    <div class="booking-content">
+
+        <div class="section-label">
+            Your Experience Awaits
+        </div>
+
+        <h2>Make Time for Yourself.</h2>
+
+        <p>
+            Whether you're preparing for a special occasion or simply
+            taking time to relax, we'd love to welcome you.
+            Your beauty experience begins here.
+        </p>
+
+        {% if current_user.is_authenticated %}
+
+            <a href="{{ url_for('customer.dashboard') }}"
+               class="booking-button">
+                Book Your Appointment →
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('auth.register') }}"
+               class="booking-button">
+                Book Your Appointment →
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+
+            <a href="/" class="brand footer-logo">
+                <span class="brand-mark">N</span>
+
+                <span class="brand-text">
+                    <strong>NJERIANT</strong>
+                    <small>Beauty & Wellness</small>
+                </span>
+            </a>
+
+            <p>Beauty · Wellness · Confidence</p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>Explore</h3>
+
+            <a href="/">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About Us</a>
+            <a href="#team">Our Team</a>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>Get Started</h3>
+
+            {% if current_user.is_authenticated %}
+
+                <a href="{{ url_for('customer.dashboard') }}">
+                    My Dashboard
+                </a>
+
+                <a href="{{ url_for('auth.logout') }}">
+                    Log Out
+                </a>
+
+            {% else %}
+
+                <a href="{{ url_for('auth.login') }}">
+                    Log In
+                </a>
+
+            {% endif %}
+
+            <a href="#booking">Book Appointment</a>
+
+            <a href="{{ url_for('services.list_services') }}">
+                Explore Treatments
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            &copy; 2026 NjeriAnt Beauty & Wellness.
+            All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

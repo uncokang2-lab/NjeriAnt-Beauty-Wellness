@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Payments | NjeriAnt Beauty & Wellness</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f8f5ef;
+            color: #30251f;
+            font-family: Arial, sans-serif;
+        }
+
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            flex-shrink: 0;
+            background: #30251f;
+            color: white;
+            padding: 35px 22px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-brand {
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #e3c49b;
+            margin-bottom: 45px;
+        }
+
+        .sidebar-label {
+            color: #b9a99d;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 14px;
+            margin-bottom: 8px;
+            color: #eee4dc;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .sidebar a.active,
+        .sidebar a:hover {
+            background: #604333;
+            color: white;
+        }
+
+        .sidebar .logout {
+            margin-top: auto;
+            color: #e3c49b;
+        }
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            margin: 0 0 8px;
+        }
+
+        .topbar p {
+            color: #81746b;
+            margin: 0;
+        }
+
+        .profile {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #604333;
+        }
+
+        .summary-card {
+            background: linear-gradient(120deg, #604333, #30251f);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card p {
+            color: #e3c49b;
+            margin: 0 0 12px;
+        }
+
+        .summary-card h2 {
+            font-size: 32px;
+            margin: 0;
+        }
+
+        .payments-card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            border: 1px solid #eee7de;
+        }
+
+        .payments-card h2 {
+            font-size: 19px;
+            margin: 0 0 20px;
+        }
+
+        .payment-item {
+            padding: 22px 0;
+            border-bottom: 1px solid #eee7de;
+        }
+
+        .payment-item:last-child {
+            border-bottom: none;
+        }
+
+        .payment-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .payment-heading h3 {
+            color: #604333;
+            font-size: 17px;
+            margin: 0 0 12px;
+        }
+
+        .payment-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 20px;
+        }
+
+        .payment-details p {
+            color: #81746b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 5px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .payment-details strong {
+            color: #30251f;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-completed {
+            background: #e3f3e6;
+            color: #26723a;
+        }
+
+        .status-pending {
+            background: #fff1d6;
+            color: #936000;
+        }
+
+        .status-failed,
+        .status-rejected,
+        .status-cancelled {
+            background: #fbe5e3;
+            color: #a33129;
+        }
+
+        .status-refunded {
+            background: #e8e4f5;
+            color: #5d478f;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 15px;
+            color: #81746b;
+        }
+
+        .empty-state h3 {
+            color: #604333;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #604333;
+            color: white;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 850px) {
+            .dashboard-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .sidebar-brand {
+                margin-bottom: 20px;
+            }
+
+            .sidebar .logout {
+                margin-top: 10px;
+            }
+
+            .main-content {
+                padding: 25px 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .payment-details {
+                grid-template-columns: 1fr;
+            }
+
+            .payments-card {
+                padding: 20px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">NJERIANT</div>
+
+        <div class="sidebar-label">CUSTOMER MENU</div>
+
+        <a href="{{ url_for('customer.dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('services.list_services') }}">
+            Explore Services
+        </a>
+
+        <a href="{{ url_for('services.list_services') }}">
+            Book Appointment
+        </a>
+
+        <a href="{{ url_for('customer.dashboard') }}#appointment-history">
+            My Appointments
+        </a>
+
+        <a href="{{ url_for('customer.payments') }}" class="active">
+            My Payments
+        </a>
+
+        <a href="#">
+            My Profile
+        </a>
+
+        <a href="{{ url_for('auth.logout') }}" class="logout">
+            Sign Out
+        </a>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>My Payments</h1>
+                <p>View your payment records and transaction details.</p>
+            </div>
+
+            <div class="profile">
+                {{ current_user.full_name }}
+            </div>
+
+        </header>
+
+
+        <!-- PAYMENT SUMMARY -->
+        <section class="summary-card">
+
+            <p>Total Successfully Paid</p>
+
+            <h2>
+                KSh {{ "{:,.2f}".format(total_paid) }}
+            </h2>
+
+        </section>
+
+
+        <!-- PAYMENT HISTORY -->
+        <section class="payments-card">
+
+            <h2>Payment History ({{ total_payments }})</h2>
+
+            {% if payments %}
+
+                {% for payment in payments %}
+
+                    {% set status_class = payment.status|lower|replace(' ', '-') %}
+
+                    <div class="payment-item">
+
+                        <div class="payment-heading">
+
+                            <h3>
+                                Payment #{{ payment.id }}
+                            </h3>
+
+                            <span class="status status-{{ status_class }}">
+                                {{ payment.status }}
+                            </span>
+
+                        </div>
+
+                        <div class="payment-details">
+
+                            <p>
+                                <strong>Amount:</strong><br>
+                                KSh {{ "{:,.2f}".format(payment.amount) }}
+                            </p>
+
+                            <p>
+                                <strong>Service:</strong><br>
+                                {{ payment.appointment.service.name }}
+                            </p>
+
+                            <p>
+                                <strong>Appointment number:</strong><br>
+                                #{{ payment.appointment_id }}
+                            </p>
+
+                            <p>
+                                <strong>Payment method:</strong><br>
+                                {{ payment.payment_method }}
+                            </p>
+
+                            <p>
+                                <strong>Payment type:</strong><br>
+                                {{ payment.payment_type }}
+                            </p>
+
+                            <p>
+                                <strong>Branch:</strong><br>
+                                {{ payment.branch.name }}
+                            </p>
+
+                            <p>
+                                <strong>Transaction reference:</strong><br>
+                                {{ payment.transaction_reference or "Not available" }}
+                            </p>
+
+                            <p>
+                                <strong>Payment date:</strong><br>
+
+                                {% if payment.paid_at %}
+                                    {{ payment.paid_at.strftime('%d %B %Y, %I:%M %p') }}
+                                {% else %}
+                                    Not yet paid
+                                {% endif %}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <h3>No Payment Records Yet</h3>
+
+                    <p>
+                        Your payment transactions will appear here
+                        when payment records are created.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <a href="{{ url_for('customer.dashboard') }}"
+           class="back-button">
+            Back to Dashboard
+        </a>
+
+    </main>
+
+</div>
+
+</body>
+</html>
